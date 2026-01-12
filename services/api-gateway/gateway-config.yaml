@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gateway-config
+data:
+  SPRING_CLOUD_GATEWAY_ROUTES_0_ID: "auth-service"
+  SPRING_CLOUD_GATEWAY_ROUTES_0_URI: "http://auth-service:8081"
+  SPRING_CLOUD_GATEWAY_ROUTES_0_PREDICATES_0: "Path=/api/auth/**"
+
+  SPRING_CLOUD_GATEWAY_ROUTES_1_ID: "user-service"
+  SPRING_CLOUD_GATEWAY_ROUTES_1_URI: "http://user-service:8080"
+  SPRING_CLOUD_GATEWAY_ROUTES_1_PREDICATES_0: "Path=/api/users/**, /api/cards/**"
+
+  SPRING_CLOUD_GATEWAY_ROUTES_2_ID: "order-service"
+  SPRING_CLOUD_GATEWAY_ROUTES_2_URI: "http://order-service:8084"
+  SPRING_CLOUD_GATEWAY_ROUTES_2_PREDICATES_0: "Path=/api/orders/**, /api/items/**"
+
+  SPRING_CLOUD_GATEWAY_ROUTES_3_ID: "payment-service"
+  SPRING_CLOUD_GATEWAY_ROUTES_3_URI: "http://payment-service:8086"
+  SPRING_CLOUD_GATEWAY_ROUTES_3_PREDICATES_0: "Path=/api/payments/**"
+
+  SERVICE_AUTH_URI_REGISTER: "http://auth-service:8081/api/auth/register"
+  SERVICE_AUTH_URI_ROLLBACK: "http://auth-service:8081/api/auth/rollback/{userId}"
+  SERVICE_USER_URI_CREATE: "http://user-service:8080/api/users"
+  SERVER_FORWARD_HEADERS_STRATEGY: "framework"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: gateway-secrets
+type: Opaque
+data:
+  JWT_SECRET: MTZhMWE2ZGI1ODcyODk5NjA0YjYwYTlmY2M0YzgxNWY5NDE5ZDRjZjRmMTNkYmM4MGRkMGE1ZmJiZTAxZmQyMzk1MjZiNjg2N2Q3YTBmODRlMzc0YjMxZmEzNTc2OTll
