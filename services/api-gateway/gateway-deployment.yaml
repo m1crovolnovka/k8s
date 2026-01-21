@@ -11,6 +11,10 @@ spec:
     metadata:
       labels:
         app: api-gateway
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/actuator/prometheus"
+        prometheus.io/port: "8085"
     spec:
       containers:
         - name: api-gateway
@@ -18,6 +22,9 @@ spec:
           imagePullPolicy: Never
           ports:
             - containerPort: 8085
+          env:
+            - name: APP_NAME
+              value: api-gateway
           envFrom:
             - configMapRef:
                 name: gateway-config
