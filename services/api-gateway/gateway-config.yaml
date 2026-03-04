@@ -23,6 +23,8 @@ data:
   SERVICE_AUTH_URI_ROLLBACK: "http://auth-service:8081/api/auth/rollback/{userId}"
   SERVICE_USER_URI_CREATE: "http://user-service:8080/api/users"
   SERVER_FORWARD_HEADERS_STRATEGY: "framework"
+  TRACE_URL: "http://tempo:4318/v1/traces"
+  LOKI_URL: "http://loki:3100/loki/api/v1/push"
 ---
 apiVersion: v1
 kind: Secret

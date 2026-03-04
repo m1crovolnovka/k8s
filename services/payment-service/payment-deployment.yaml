@@ -11,6 +11,10 @@ spec:
     metadata:
       labels:
         app: payment-service
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/actuator/prometheus"
+        prometheus.io/port: "8086"
     spec:
       containers:
         - name: payment-service
@@ -19,6 +23,8 @@ spec:
           ports:
             - containerPort: 8086
           env:
+            - name: APP_NAME
+              value: payment-service
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
