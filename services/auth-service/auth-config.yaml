@@ -8,6 +8,8 @@ data:
   JWT_ACCESS_EXPIRATION: "900000"
   JWT_REFRESH_EXPIRATION: "604800000"
   SPRING_LIQUIBASE_ENABLED: "true"
+  TRACE_URL: "http://tempo:4318/v1/traces"
+  LOKI_URL: "http://loki:3100/loki/api/v1/push"
 ---
 apiVersion: v1
 kind: Secret
